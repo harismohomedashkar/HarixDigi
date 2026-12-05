@@ -6,15 +6,22 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "cloudflare-build": "opennextjs-cloudflare build",
+    "preview": "npm run cloudflare-build && opennextjs-cloudflare preview",
+    "deploy": "npm run cloudflare-build && wrangler deploy"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "private": true,
   "dependencies": {
+    "@opennextjs/cloudflare": "^1.20.20",
     "next": "^16.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
   }
 }
