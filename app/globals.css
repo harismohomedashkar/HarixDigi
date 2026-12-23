@@ -135,6 +135,23 @@ h3 {
   color: var(--accent);
 }
 
+.nav .nav-label {
+  display: block;
+  padding: 24px 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: default;
+  /* not clickable */
+}
+
+.nav .item:hover>.nav-label,
+.nav .item:focus-within>.nav-label,
+.nav .nav-label[data-current] {
+  color: var(--accent);
+}
+
 .dropdown {
   display: none;
   position: absolute;
@@ -149,6 +166,13 @@ h3 {
 .dropdown a {
   padding: 8px 0;
 }
+
+.dropdown .nav-label {
+  padding: 8px 0;
+  opacity: .6;
+}
+
+/* unclickable child */
 
 .item:hover .dropdown,
 .item:focus-within .dropdown {
@@ -767,6 +791,10 @@ h3 {
   }
 
   .nav a {
+    padding: 10px 0;
+  }
+
+  .nav .nav-label {
     padding: 10px 0;
   }
 
