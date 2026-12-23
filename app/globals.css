@@ -505,7 +505,7 @@ h3 {
    ========================================================== */
 .page-head {
   padding: 70px 0;
-  background: var(--ink);
+  background: var(--accent-dark);
   color: #fff;
   text-align: center;
 }
@@ -563,49 +563,186 @@ h3 {
   border-left: 4px solid var(--ink);
 }
 
-/* ==========================================================
-   FOOTER
-   ========================================================== */
+.agile-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 8px 0 36px;
+}
+
+.promises>div {
+  padding-left: 16px;
+  border-left: 3px solid var(--accent);
+}
+
+.promises p {
+  margin: 0;
+}
+
 .footer {
-  padding: 50px 0 24px;
-  background: var(--ink);
+  padding: 56px 0 0;
+  background: var(--accent-dark);
+  color: #d9e6e9;
+  font-size: var(--fs-sm);
+}
+
+.footer .logo {
   color: #fff;
+  font-size: var(--fs-md);
 }
 
 .footer .logo span {
+  color: #7fd0e0;
+}
+
+.footer a {
+  text-decoration: none;
+}
+
+.footer ul {
+  list-style: none;
+}
+
+.foot-grid {
+  display: grid;
+  gap: 40px;
+  grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
+  padding-bottom: 44px;
+}
+
+.footer h4 {
+  margin-bottom: 16px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
   color: #fff;
 }
 
-.footer p {
-  max-width: 26em;
-  margin-top: 8px;
-  color: var(--tint);
+.footer li+li {
+  margin-top: 10px;
 }
 
-.foot {
+.footer nav a,
+.foot-legal a {
+  color: #d9e6e9;
+  transition: color .15s;
+}
+
+.footer nav a:hover,
+.foot-legal a:hover,
+.foot-mail:hover {
+  color: #fff;
+}
+
+.foot-brand p {
+  max-width: 26em;
+  margin: 12px 0 18px;
+  color: #d9e6e9;
+  text-transform: none;
+}
+
+.foot-mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+}
+
+.foot-social {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.foot-cta-text {
+  margin: 0 0 18px;
+  color: #d9e6e9;
+  text-transform: none;
+}
+
+.light-outline {
+  color: #fff;
+  border-color: #fff;
+  padding: 14px 28px;
+}
+
+.light-outline:hover {
+  background: #fff;
+  color: var(--accent-dark);
+}
+
+.foot-bar {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 30px;
+  gap: 12px 24px;
+  padding: 20px 0 24px;
+  border-top: 1px solid #ffffff26;
+  color: #a9c3c9;
 }
 
-.foot-links {
+.foot-legal {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.foot-label {
+  color: #fff;
+  font-weight: 600;
+}
+
+.footer li ul {
+  margin: 10px 0 4px 4px;
+  padding-left: 14px;
+  border-left: 1px solid #ffffff2e;
+}
+
+.footer li li+li {
+  margin-top: 8px;
+}
+
+.footer li li a {
+  font-size: var(--fs-sm);
+  color: #b9d0d5;
+}
+
+.footer li li a:hover {
+  color: #fff;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.form-actions .btn {
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
 }
 
-.copy {
-  margin-top: 30px;
-  padding-top: 20px;
-  border-top: 1px solid #ffffff22;
-  font-size: var(--fs-sm);
-  color: var(--tint);
+.btn.whatsapp {
+  background: #1a8f4c;
 }
 
 /* ==========================================================
    RESPONSIVE / MOTION
    ========================================================== */
+@media (max-width: 520px) {
+  .foot-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 900px) {
   :root {
     --section-y: 40px;
@@ -644,6 +781,14 @@ h3 {
 
   .hero-grid {
     grid-template-columns: 1fr;
+  }
+
+  .foot-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .foot-brand {
+    grid-column: 1 / -1;
   }
 }
 

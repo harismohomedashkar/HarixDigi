@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { Services, CallToAction, HowItWorks, Hero } from "@/components/blocks";
-import { site } from "@/lib/content";
+import { Services, CallToAction, HowItWorks, Hero, Agile } from "@/components/blocks";
 
 export default function Home() {
   return (
@@ -8,6 +7,7 @@ export default function Home() {
       <Hero />
       <Services />
       <HowItWorks />
+      <Agile />
       <CallToAction />
     </>
   );

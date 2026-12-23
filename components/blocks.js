@@ -1,6 +1,83 @@
 import Link from "next/link";
-import { site, caseStudies, services, clientTypes, howItWorks } from "@/lib/content";
+import { site, caseStudies, services, clientTypes, howItWorks, agile } from "@/lib/content";
 import { ThumbsUp, Check } from "lucide-react";
+
+import { MessagesSquare, ClipboardList, SearchCheck, Code, FlaskConical, Rocket, PackageCheck, MessageSquareHeart } from "lucide-react";
+
+const W = 198, H = 54;
+const ring = { cx: 640, cy: 290, rx: 240, ry: 175 };
+const startIcons = [MessagesSquare, ClipboardList];
+const loopIcons = [SearchCheck, Code, FlaskConical, Rocket, PackageCheck, MessageSquareHeart];
+const angles = [180, 240, 300, 360, 60, 120]; // clockwise from the left
+
+export function AgileFlow({ start, loop, loopNote }) {
+  const P = angles.map((deg) => {
+    const t = (deg * Math.PI) / 180;
+    return { x: Math.round(ring.cx + ring.rx * Math.cos(t)), y: Math.round(ring.cy + ring.ry * Math.sin(t)) };
+  });
+  const S = [{ x: 110, y: 190 }, { x: 110, y: 290 }];
+  const [a, b, c, d, e, f] = P, h = H / 2, w = W / 2;
+
+  const solid = [
+    `M${S[0].x} ${S[0].y + h}V${S[1].y - h}`,
+    `M${S[1].x + w} ${S[1].y}H${a.x - w}`,
+    `M${a.x} ${a.y - h}Q${a.x} ${b.y} ${b.x - w} ${b.y}`,
+    `M${b.x + w} ${b.y}H${c.x - w}`,
+    `M${c.x + w} ${c.y}Q${d.x} ${c.y} ${d.x} ${d.y - h}`,
+    `M${d.x} ${d.y + h}Q${d.x} ${e.y} ${e.x + w} ${e.y}`,
+    `M${e.x - w} ${e.y}H${f.x + w}`,
+  ];
+  const back = `M${f.x - w} ${f.y}Q${a.x} ${f.y} ${a.x} ${a.y + h}`;
+
+  const Node = ({ p, Icon, label, fill, stroke, ink, badge }) => (
+    <g>
+      <rect x={p.x - w} y={p.y - h} width={W} height={H} rx={h} fill={fill} stroke={stroke} strokeWidth="2" />
+      <circle cx={p.x - w + 27} cy={p.y} r="15" fill={badge} />
+      <Icon x={p.x - w + 17} y={p.y - 10} width="20" height="20" strokeWidth={2.2} color={fill === "#fff" ? "#fff" : stroke} aria-hidden="true" />
+      <text x={p.x - w + 52} y={p.y + 5} fontSize="14" fontWeight="600" fill={ink}>{label}</text>
+    </g>
+  );
+
+  return (
+    <svg viewBox="0 90 1000 400" role="img" aria-label="Agile delivery loop" className="agile-art">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="#00667D" />
+        </marker>
+        <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="#5B5B5B" />
+        </marker>
+      </defs>
+
+      {/* faint ring behind everything */}
+      <ellipse cx={ring.cx} cy={ring.cy} rx={ring.rx - 30} ry={ring.ry - 30} fill="#f4f4f4" />
+
+      <text x={S[0].x - w} y={S[0].y - h - 12} fontSize="12" fontWeight="700" letterSpacing="2" fill="#5B5B5B">START HERE</text>
+
+      {solid.map((d, i) => (
+        <path key={i} d={d} fill="none" stroke={i < 2 ? "#5B5B5B" : "#00667D"} strokeWidth="2.5" markerEnd={`url(#${i < 2 ? "ag" : "ah"})`} />
+      ))}
+      <path d={back} fill="none" stroke="#00667D" strokeWidth="2.5" strokeDasharray="7 6" markerEnd="url(#ah)" />
+
+      <text x={a.x - 15} y={f.y - 52} textAnchor="end" fontSize="13" fontStyle="italic" fill="#00667D">
+        <tspan x={a.x - 15}>{loopNote[0]}</tspan>
+        <tspan x={a.x - 15} dy="18">{loopNote[1]}</tspan>
+      </text>
+
+      {S.map((p, i) => (
+        <Node key={i} p={p} Icon={startIcons[i]} label={start[i]} fill="#5B5B5B" stroke="#5B5B5B" ink="#fff" badge="#fff" />
+      ))}
+      {P.map((p, i) => (
+        <Node key={i} p={p} Icon={loopIcons[i]} label={loop[i]}
+          fill={i === 0 ? "#00667D" : "#fff"} stroke="#00667D" ink={i === 0 ? "#fff" : "#00454f"}
+          badge={i === 0 ? "#fff" : "#00667D"} />
+      ))}
+
+      <text x={ring.cx} y={ring.cy - 4} textAnchor="middle" fontSize="17" fontWeight="700" fill="#00454f">Repeat for every feature</text>
+      <text x={ring.cx} y={ring.cy + 18} textAnchor="middle" fontSize="13.5" fill="#5B5B5B">Small steps, checked together</text>
+    </svg>
+  );
+}
 
 // Serrated seal outline, computed once
 export const seal = Array.from({ length: 48 }, (_, i) => {
@@ -117,4 +194,19 @@ export function Hero() {
       </svg>
     </div></section>
   );
-} 
+}
+
+export function Agile() {
+  return (
+    <section className="section"><div className="wrap">
+      <span className="eyebrow">{agile.eyebrow}</span>
+      <h2>{agile.title}</h2>
+      <AgileFlow start={agile.start} loop={agile.loop} loopNote={agile.loopNote} />
+      <div className="grid promises">
+        {agile.promises.map((p) => (
+          <div key={p.title}><h3>{p.title}</h3><p>{p.text}</p></div>
+        ))}
+      </div>
+    </div></section>
+  );
+}

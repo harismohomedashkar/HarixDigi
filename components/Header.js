@@ -2,9 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { industries } from "@/lib/content";
-
-const links = [["/", "Home"], ["/about", "About"], ["/work", "Work"], ["/case-studies", "Case Studies"], ["/industries", "Industries"], ["/careers", "Careers"], ["/contact", "Contact"]];
+import { nav } from "@/lib/content";
 
 export default function Header() {
   const path = usePathname();
@@ -20,12 +18,14 @@ export default function Header() {
           {open ? "Close" : "Menu"}
         </button>
         <nav id="nav" className={open ? "nav open" : "nav"}>
-          {links.map(([href, label]) => (
-            <div key={href} className="item">
-              <Link href={href} aria-current={active(href) ? "page" : undefined}>{label}</Link>
-              {href === "/industries" && (
+          {nav.map((item) => (
+            <div key={item.href} className="item">
+              <Link href={item.href} aria-current={active(item.href) ? "page" : undefined}>{item.label}</Link>
+              {item.children && (
                 <div className="dropdown">
-                  {industries.map((i) => <Link key={i.slug} href={`/industries/${i.slug}`}>{i.title}</Link>)}
+                  {item.children.map((c) => (
+                    <Link key={c.href} href={c.href} aria-current={active(c.href) ? "page" : undefined}>{c.label}</Link>
+                  ))}
                 </div>
               )}
             </div>
