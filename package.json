@@ -17,12 +17,23 @@
   "private": true,
   "dependencies": {
     "@opennextjs/cloudflare": "^1.20.20",
+    "gray-matter": "^4.0.3",
+    "highlight.js": "^11.13.0",
     "lucide-react": "^1.94.0",
     "next": "^16.5.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "rehype-highlight": "^7.0.2",
+    "rehype-slug": "^6.0.0",
+    "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/typography": "^0.5.20",
+    "@types/react": "19.3.4",
+    "tailwindcss": "^4.3.5",
+    "typescript": "7.1.2",
     "wrangler": "^4.171.0"
   }
 }

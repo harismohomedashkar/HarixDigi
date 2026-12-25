@@ -1,0 +1,135 @@
+/* Tailwind for the notebook pages only.
+   No preflight (global reset), so the rest of the site is left alone. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@plugin "@tailwindcss/typography" {
+    className: markdown;
+}
+
+/* your .btn.outline is not Tailwind's "outline" utility */
+@source not inline("outline");
+
+@theme inline {
+    --color-ink: var(--ink);
+    --color-accent: var(--accent);
+    --color-accent-dark: var(--accent-dark);
+    --color-tint: var(--tint);
+    --color-line: var(--line);
+
+    /* your sidebar still uses the old names: point them at the site colours */
+    --color-yellow-400: var(--accent);
+    --color-navy-950: var(--white);
+    --color-navy-900: var(--tint);
+    --color-navy-800: var(--line);
+}
+
+/* small reset, limited to the notebook */
+@layer base {
+    .notebook button {
+        background: none;
+        border: 0;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+    }
+
+    .notebook ul {
+        list-style: none;
+    }
+
+    .notebook aside a {
+        text-decoration: none;
+    }
+}
+
+/* ---------- site theme (unlayered, so it wins over utilities) ---------- */
+.notebook aside :is(a, button, span, p):not([class~="text-yellow-400"]) {
+    color: var(--ink);
+}
+
+.notebook aside :is(a, button):hover,
+.notebook aside :is(a, button):hover span {
+    color: var(--accent);
+}
+
+.notebook-toggle {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    font-size: var(--fs-md);
+    line-height: 1;
+}
+
+.notebook button.notebook-toggle:hover {
+    background: var(--tint);
+    color: var(--accent);
+}
+
+.notebook .markdown {
+    max-width: none;
+    color: var(--ink);
+    font-size: var(--fs-sm);
+    line-height: 1.65;
+}
+
+.notebook article h1 {
+    margin: 0 0 28px;
+    font-size: var(--fs-xl);
+    font-weight: 300;
+    line-height: 1.1;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.notebook .markdown h2 {
+    margin: 40px 0 16px;
+    font-size: var(--fs-lg);
+    font-weight: 400;
+    letter-spacing: .04em;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.notebook .markdown :is(h3, h4) {
+    margin: 28px 0 8px;
+    font-size: var(--fs-md);
+    text-align: left;
+}
+
+.notebook .markdown :is(h1, h2, h3, h4, strong, th) {
+    color: var(--ink);
+}
+
+.notebook .markdown a {
+    color: var(--accent);
+}
+
+.notebook .markdown img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 24px auto;
+    border-radius: var(--radius);
+}
+
+.notebook .markdown pre {
+    padding: 0;
+    background: var(--tint);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.notebook .markdown pre code.hljs {
+    background: transparent;
+}
+
+.notebook .markdown :not(pre)>code {
+    color: var(--accent-dark);
+}
+
+.notebook .markdown :not(pre)>code::before,
+.notebook .markdown :not(pre)>code::after {
+    content: none;
+}
