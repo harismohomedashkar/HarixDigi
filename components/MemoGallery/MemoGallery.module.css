@@ -1,0 +1,154 @@
+/* thumbnail grid */
+.grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    list-style: none;
+}
+
+.card {
+    display: block;
+    width: 100%;
+    padding: 0;
+    text-align: left;
+    background: var(--white);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+
+.card:hover,
+.card:focus-visible {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 14px 30px #5B5B5B1c;
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: top;
+    background: var(--tint-2);
+}
+
+.caption {
+    display: block;
+    padding: 12px 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    border-top: 1px solid var(--line);
+}
+
+.caption b {
+    color: var(--accent);
+    margin-right: 4px;
+}
+
+/* viewer */
+.dialog {
+    width: min(1100px, 96vw);
+    max-height: 96vh;
+    padding: 0;
+    margin: auto;
+    border: 0;
+    border-radius: 14px;
+    background: var(--white);
+    overflow: hidden;
+}
+
+.dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.dialog::backdrop {
+    background: #00181de6;
+}
+
+.top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+}
+
+.title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--accent-dark);
+}
+
+.count {
+    margin-right: 8px;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+}
+
+.top button {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    background: var(--tint-2);
+    color: var(--accent-dark);
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.top button:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+.stage {
+    flex: 1;
+    overflow: auto;
+    padding: 12px;
+    background: var(--tint-2);
+    text-align: center;
+}
+
+.stage img {
+    display: inline-block;
+    max-width: 100%;
+    max-height: calc(96vh - 90px);
+    width: auto;
+    height: auto;
+    cursor: zoom-in;
+    background: #fff;
+}
+
+.zoomed {
+    text-align: left;
+}
+
+.zoomed img {
+    max-width: none;
+    max-height: none;
+    width: calc(var(--w, 1000) * 1.7px);
+    cursor: zoom-out;
+}
+
+@media (max-width: 520px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .caption {
+        padding: 10px;
+        font-size: var(--fs-sm);
+    }
+}
